@@ -1,0 +1,1849 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Bolkar API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/config": {
+   "get": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Config",
+    "operationId": "config_api_config_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AppConfig"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions": {
+   "post": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Start Session",
+    "operationId": "start_session_api_sessions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StartSession"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prompt"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{session_id}": {
+   "get": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Current Prompt",
+    "operationId": "current_prompt_api_sessions__session_id__get",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prompt"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "End Session",
+    "operationId": "end_session_api_sessions__session_id__delete",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{session_id}/reply": {
+   "post": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Reply",
+    "operationId": "reply_api_sessions__session_id__reply_post",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reply"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prompt"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{session_id}/document": {
+   "post": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Document",
+    "operationId": "document_api_sessions__session_id__document_post",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_document_api_sessions__session_id__document_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prompt"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{session_id}/frame": {
+   "post": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Frame",
+    "description": "Camera guidance for one preview frame; `status` is `frame_ok` when ready to capture.",
+    "operationId": "frame_api_sessions__session_id__frame_post",
+    "parameters": [
+     {
+      "name": "session_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Session Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_frame_api_sessions__session_id__frame_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prompt"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/speech": {
+   "post": {
+    "tags": [
+     "citizen"
+    ],
+    "summary": "Transcribe",
+    "operationId": "transcribe_api_speech_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_transcribe_api_speech_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Transcript"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/session": {
+   "get": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Check Access",
+    "description": "Succeeds only with a valid access code.",
+    "operationId": "check_access_api_official_session_get",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/applications": {
+   "get": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Applications",
+    "operationId": "applications_api_official_applications_get",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Application"
+         },
+         "title": "Response Applications Api Official Applications Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/applications/{application_id}/decision": {
+   "post": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Decide",
+    "operationId": "decide_api_official_applications__application_id__decision_post",
+    "parameters": [
+     {
+      "name": "application_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Application Id"
+      }
+     },
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Application"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/schemes": {
+   "get": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Schemes",
+    "operationId": "schemes_api_official_schemes_get",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Scheme"
+         },
+         "title": "Response Schemes Api Official Schemes Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/schemes/extract": {
+   "post": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Extract Scheme",
+    "description": "Read both PDFs into a draft. Nothing reaches citizens until it is published.",
+    "operationId": "extract_scheme_api_official_schemes_extract_post",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_extract_scheme_api_official_schemes_extract_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Scheme"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/schemes/{scheme_id}": {
+   "put": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Update Scheme",
+    "description": "Save edits. An edited scheme returns to draft and must be reviewed again.",
+    "operationId": "update_scheme_api_official_schemes__scheme_id__put",
+    "parameters": [
+     {
+      "name": "scheme_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Scheme Id"
+      }
+     },
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Scheme"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Scheme"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/schemes/{scheme_id}/publish": {
+   "post": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Publish Scheme",
+    "operationId": "publish_scheme_api_official_schemes__scheme_id__publish_post",
+    "parameters": [
+     {
+      "name": "scheme_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Scheme Id"
+      }
+     },
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Scheme"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/audit": {
+   "get": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Audit",
+    "operationId": "audit_api_official_audit_get",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Audit Api Official Audit Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/official/demo/reset": {
+   "post": {
+    "tags": [
+     "official"
+    ],
+    "summary": "Reset Demo",
+    "description": "Put the seeded application back to its first state, so the demo can be repeated.",
+    "operationId": "reset_demo_api_official_demo_reset_post",
+    "parameters": [
+     {
+      "name": "x-official-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "X-Official-Code"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AppConfig": {
+    "properties": {
+     "speech": {
+      "type": "string",
+      "title": "Speech"
+     }
+    },
+    "type": "object",
+    "required": [
+     "speech"
+    ],
+    "title": "AppConfig"
+   },
+   "Application": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "reference": {
+      "type": "string",
+      "title": "Reference",
+      "default": ""
+     },
+     "citizen_id": {
+      "type": "string",
+      "title": "Citizen Id"
+     },
+     "scheme_id": {
+      "type": "string",
+      "title": "Scheme Id"
+     },
+     "scheme_name": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Scheme Name",
+      "default": {}
+     },
+     "language": {
+      "type": "string",
+      "title": "Language",
+      "default": "hi"
+     },
+     "values": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Values",
+      "default": {}
+     },
+     "documents": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/DocumentData"
+      },
+      "type": "object",
+      "title": "Documents",
+      "default": {}
+     },
+     "discrepancies": {
+      "items": {
+       "$ref": "#/components/schemas/Discrepancy"
+      },
+      "type": "array",
+      "title": "Discrepancies",
+      "default": []
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Findings",
+      "default": []
+     },
+     "bucket": {
+      "$ref": "#/components/schemas/Bucket",
+      "default": "eligible"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": "draft"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version",
+      "default": 0
+     },
+     "decisions": {
+      "items": {
+       "$ref": "#/components/schemas/Decision"
+      },
+      "type": "array",
+      "title": "Decisions",
+      "default": []
+     },
+     "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Submitted At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "citizen_id",
+     "scheme_id"
+    ],
+    "title": "Application"
+   },
+   "Body_document_api_sessions__session_id__document_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_document_api_sessions__session_id__document_post"
+   },
+   "Body_extract_scheme_api_official_schemes_extract_post": {
+    "properties": {
+     "form": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "Form"
+     },
+     "eligibility": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "Eligibility"
+     }
+    },
+    "type": "object",
+    "required": [
+     "form",
+     "eligibility"
+    ],
+    "title": "Body_extract_scheme_api_official_schemes_extract_post"
+   },
+   "Body_frame_api_sessions__session_id__frame_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_frame_api_sessions__session_id__frame_post"
+   },
+   "Body_transcribe_api_speech_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_transcribe_api_speech_post"
+   },
+   "Bucket": {
+    "type": "string",
+    "enum": [
+     "eligible",
+     "needs_correction",
+     "not_eligible"
+    ],
+    "title": "Bucket"
+   },
+   "Choice": {
+    "properties": {
+     "value": {
+      "type": "string",
+      "title": "Value"
+     },
+     "label": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Label"
+     },
+     "aliases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Aliases",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "value",
+     "label"
+    ],
+    "title": "Choice"
+   },
+   "Decision": {
+    "properties": {
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "reason": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Reason"
+     },
+     "targets": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Targets",
+      "default": []
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "action",
+     "reason"
+    ],
+    "title": "Decision"
+   },
+   "DecisionRequest": {
+    "properties": {
+     "action": {
+      "type": "string",
+      "enum": [
+       "approve",
+       "reject",
+       "correction"
+      ],
+      "title": "Action"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "findings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Findings",
+      "default": []
+     },
+     "targets": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Targets",
+      "default": []
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Note",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "action",
+     "version"
+    ],
+    "title": "DecisionRequest"
+   },
+   "Discrepancy": {
+    "properties": {
+     "field": {
+      "type": "string",
+      "title": "Field"
+     },
+     "document": {
+      "type": "string",
+      "title": "Document"
+     },
+     "spoken": {
+      "title": "Spoken"
+     },
+     "in_document": {
+      "title": "In Document"
+     },
+     "chosen": {
+      "type": "string",
+      "title": "Chosen",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "field",
+     "document",
+     "spoken",
+     "in_document"
+    ],
+    "title": "Discrepancy"
+   },
+   "DocumentData": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "title": "Type"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "values": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Values"
+     },
+     "extracted_by": {
+      "type": "string",
+      "title": "Extracted By"
+     },
+     "confirmed": {
+      "type": "boolean",
+      "title": "Confirmed",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "type",
+     "source",
+     "values",
+     "extracted_by"
+    ],
+    "title": "DocumentData",
+    "description": "Values read from a document. The image itself is never persisted."
+   },
+   "DocumentSpec": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Id"
+     },
+     "label": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Label"
+     },
+     "icon": {
+      "type": "string",
+      "title": "Icon",
+      "default": "description"
+     },
+     "aliases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Aliases",
+      "default": []
+     },
+     "cross_checks": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Cross Checks",
+      "default": {}
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "label"
+    ],
+    "title": "DocumentSpec"
+   },
+   "FieldSpec": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Id"
+     },
+     "type": {
+      "$ref": "#/components/schemas/FieldType"
+     },
+     "label": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Label"
+     },
+     "question": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Question",
+      "default": {}
+     },
+     "icon": {
+      "type": "string",
+      "title": "Icon",
+      "default": "edit"
+     },
+     "section": {
+      "type": "string",
+      "title": "Section",
+      "default": "personal"
+     },
+     "aliases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Aliases",
+      "default": []
+     },
+     "min_digits": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Digits"
+     },
+     "max_digits": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Digits"
+     },
+     "choices": {
+      "items": {
+       "$ref": "#/components/schemas/Choice"
+      },
+      "type": "array",
+      "title": "Choices",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "label"
+    ],
+    "title": "FieldSpec"
+   },
+   "FieldType": {
+    "type": "string",
+    "enum": [
+     "name",
+     "age",
+     "choice",
+     "district",
+     "money",
+     "digits",
+     "ifsc",
+     "text"
+    ],
+    "title": "FieldType"
+   },
+   "Finding": {
+    "properties": {
+     "rule_id": {
+      "type": "string",
+      "title": "Rule Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "severity": {
+      "$ref": "#/components/schemas/Severity"
+     },
+     "source_document": {
+      "type": "string",
+      "title": "Source Document"
+     },
+     "target": {
+      "type": "string",
+      "title": "Target"
+     },
+     "actual": {
+      "title": "Actual"
+     },
+     "message": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "rule_id",
+     "label",
+     "severity",
+     "source_document",
+     "target",
+     "message"
+    ],
+    "title": "Finding",
+    "description": "One failed deterministic check."
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Option": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "icon": {
+      "type": "string",
+      "title": "Icon",
+      "default": "check"
+     },
+     "tone": {
+      "type": "string",
+      "title": "Tone",
+      "default": "neutral"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "label"
+    ],
+    "title": "Option"
+   },
+   "Prompt": {
+    "properties": {
+     "session_id": {
+      "type": "string",
+      "title": "Session Id",
+      "default": ""
+     },
+     "step": {
+      "type": "string",
+      "title": "Step",
+      "default": ""
+     },
+     "language": {
+      "type": "string",
+      "title": "Language",
+      "default": ""
+     },
+     "display": {
+      "type": "string",
+      "title": "Display",
+      "default": ""
+     },
+     "speech": {
+      "items": {
+       "$ref": "#/components/schemas/Speech"
+      },
+      "type": "array",
+      "title": "Speech",
+      "default": []
+     },
+     "icon": {
+      "type": "string",
+      "title": "Icon",
+      "default": "mic"
+     },
+     "options": {
+      "items": {
+       "$ref": "#/components/schemas/Option"
+      },
+      "type": "array",
+      "title": "Options",
+      "default": []
+     },
+     "input": {
+      "type": "string",
+      "title": "Input",
+      "default": "voice"
+     },
+     "tap": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TapInput"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "tap_open": {
+      "type": "boolean",
+      "title": "Tap Open",
+      "default": false
+     },
+     "title": {
+      "type": "string",
+      "title": "Title",
+      "default": ""
+     },
+     "value": {
+      "type": "string",
+      "title": "Value",
+      "default": ""
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewSection"
+      },
+      "type": "array",
+      "title": "Sections",
+      "default": []
+     },
+     "demo_code": {
+      "type": "string",
+      "title": "Demo Code",
+      "default": ""
+     },
+     "progress": {
+      "type": "number",
+      "title": "Progress",
+      "default": 0
+     },
+     "can_go_back": {
+      "type": "boolean",
+      "title": "Can Go Back",
+      "default": false
+     },
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "title": "Prompt",
+    "description": "Everything the app needs to show and speak one screen."
+   },
+   "Reply": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Text",
+      "default": ""
+     },
+     "option": {
+      "type": "string",
+      "maxLength": 64,
+      "title": "Option",
+      "default": ""
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "noisy": {
+      "type": "boolean",
+      "title": "Noisy",
+      "default": false
+     },
+     "tapped": {
+      "type": "boolean",
+      "title": "Tapped",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "Reply",
+    "description": "What the citizen said (`text`) or the button they pressed (`option`)."
+   },
+   "ReviewRow": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "value": {
+      "type": "string",
+      "title": "Value"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "value"
+    ],
+    "title": "ReviewRow"
+   },
+   "ReviewSection": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ReviewRow"
+      },
+      "type": "array",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "rows"
+    ],
+    "title": "ReviewSection"
+   },
+   "Rule": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "fact": {
+      "type": "string",
+      "title": "Fact"
+     },
+     "op": {
+      "$ref": "#/components/schemas/RuleOp"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "title": "Value"
+     },
+     "severity": {
+      "$ref": "#/components/schemas/Severity"
+     },
+     "source_document": {
+      "type": "string",
+      "title": "Source Document"
+     },
+     "message": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Message",
+      "default": {}
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "fact",
+     "op",
+     "value",
+     "severity",
+     "source_document"
+    ],
+    "title": "Rule"
+   },
+   "RuleOp": {
+    "type": "string",
+    "enum": [
+     "gte",
+     "lte",
+     "gt",
+     "lt",
+     "eq",
+     "in_state",
+     "max_age_days"
+    ],
+    "title": "RuleOp"
+   },
+   "Scheme": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Name"
+     },
+     "aliases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Aliases",
+      "default": []
+     },
+     "icon": {
+      "type": "string",
+      "title": "Icon",
+      "default": "account_balance"
+     },
+     "state": {
+      "type": "string",
+      "title": "State",
+      "default": "Uttar Pradesh"
+     },
+     "fields": {
+      "items": {
+       "$ref": "#/components/schemas/FieldSpec"
+      },
+      "type": "array",
+      "title": "Fields"
+     },
+     "documents": {
+      "items": {
+       "$ref": "#/components/schemas/DocumentSpec"
+      },
+      "type": "array",
+      "title": "Documents"
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      },
+      "type": "array",
+      "title": "Rules"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": "draft"
+     },
+     "extracted_by": {
+      "type": "string",
+      "title": "Extracted By",
+      "default": "manual"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "fields",
+     "documents",
+     "rules"
+    ],
+    "title": "Scheme"
+   },
+   "Severity": {
+    "type": "string",
+    "enum": [
+     "not_eligible",
+     "needs_correction"
+    ],
+    "title": "Severity"
+   },
+   "Speech": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "lang": {
+      "type": "string",
+      "title": "Lang"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "lang"
+    ],
+    "title": "Speech"
+   },
+   "StartSession": {
+    "properties": {
+     "citizen_id": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 8,
+      "title": "Citizen Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "citizen_id"
+    ],
+    "title": "StartSession"
+   },
+   "TapInput": {
+    "properties": {
+     "type": {
+      "type": "string",
+      "title": "Type"
+     },
+     "options": {
+      "items": {
+       "$ref": "#/components/schemas/Option"
+      },
+      "type": "array",
+      "title": "Options",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "type"
+    ],
+    "title": "TapInput"
+   },
+   "Transcript": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "noisy": {
+      "type": "boolean",
+      "title": "Noisy"
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text",
+     "noisy",
+     "confidence"
+    ],
+    "title": "Transcript"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}
