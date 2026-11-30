@@ -10,6 +10,11 @@ documents, checks eligibility and serves the officials' dashboard.
 | Citizen app (Flutter) | https://github.com/OPTRONIX-10/bolkar_mobile |
 | Officials' dashboard (React) | https://github.com/OPTRONIX-10/bolkar_web |
 
+## Run everything with Docker
+
+The [submission repository](https://github.com/OPTRONIX-10/scaler-x-whisperflow-hack) starts the backend, citizen app
+and dashboard with `docker compose up --build`, at http://localhost:3000. No keys are needed.
+
 ## Run
 
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
